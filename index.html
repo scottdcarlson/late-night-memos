@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#5a0a17" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Whispers" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="description" content="For your ears only." />
+<title>Late Night Memos</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="stage">
+  <header class="masthead">
+    <h1 class="title">Late Night Memos</h1>
+    <p class="tagline">for your ears only</p>
+  </header>
+
+  <section class="recorder" aria-live="polite">
+    <canvas id="viz" class="viz" aria-hidden="true"></canvas>
+    <button id="micBtn" class="mic" aria-label="press to begin recording">
+      <span class="mic-glow" aria-hidden="true"></span>
+      <span class="mic-core" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true">
+          <path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-3.1A5 5 0 0 0 17 11z"/>
+        </svg>
+      </span>
+    </button>
+    <p id="hint" class="hint">tap to whisper</p>
+    <p id="timer" class="timer" aria-hidden="true">0:00</p>
+  </section>
+
+  <section id="player" class="player hidden" aria-live="polite">
+    <audio id="audio" controls preload="metadata"></audio>
+    <div class="actions">
+      <button id="sendBtn" class="btn primary">send my whisper</button>
+      <button id="redoBtn" class="btn ghost">re-record</button>
+    </div>
+    <a id="downloadLink" class="download hidden" download>download to attach manually</a>
+  </section>
+
+  <p id="status" class="status" role="status"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
